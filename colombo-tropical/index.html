@@ -12,7 +12,8 @@
 body{margin:0;background:#FFFBF2;color:#0B3B30;font-family:"M PLUS Rounded 1c",system-ui,sans-serif;line-height:1.7}
 .ct{overflow:hidden}
 .ct a{color:#0E5C4A}
-.sr{position:fixed;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
+label{position:relative}
+.sr{position:absolute;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
 .ct .en{display:none}
 .ct:has(#ct-en:checked) .en{display:revert}
 .ct:has(#ct-en:checked) .jp{display:none}
@@ -107,13 +108,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </head>
 <body>
 <div class="ct">
-<input class="sr" type="radio" name="ct-lang" id="ct-jp" aria-label="日本語">
-<input class="sr" type="radio" name="ct-lang" id="ct-en" aria-label="English">
-<input class="sr" type="checkbox" id="b1" aria-label="Chicken curry">
-<input class="sr" type="checkbox" id="b2" aria-label="Dhal">
-<input class="sr" type="checkbox" id="b3" aria-label="Pol sambol">
-<input class="sr" type="checkbox" id="b4" aria-label="Papadum">
-<input class="sr" type="checkbox" id="b5" aria-label="Green bean curry">
 
 <div class="bar">
 <div class="bar-in">
@@ -123,7 +117,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <a class="nl" href="#menu"><span class="jp">メニュー</span><span class="en">Menu</span></a>
 <a class="nl" href="#trip"><span class="jp">旅</span><span class="en">Trips</span></a>
 <a class="nl" href="#visit"><span class="jp">アクセス</span><span class="en">Visit</span></a>
-<div class="toggle" role="group" aria-label="Language"><label class="tj" for="ct-jp">JP</label><label class="te" for="ct-en">EN</label></div>
+<div class="toggle" role="group" aria-label="Language"><label class="tj" for="ct-jp"><input class="sr" type="radio" name="ct-lang" id="ct-jp" aria-label="日本語">JP</label><label class="te" for="ct-en"><input class="sr" type="radio" name="ct-lang" id="ct-en" aria-label="English">EN</label></div>
 </nav>
 </div>
 </div>
@@ -154,11 +148,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <p class="jp">スリランカのライス＆カレーは、ごはんのまわりに小皿をいくつも並べるスタイル。好きなものを選んでお皿にのせてみて。</p>
 <p class="en">Sri Lankan rice and curry is rice with many small dishes around it. Tap to fill your plate.</p>
 <div class="chips">
-<label for="b1"><span class="jp">チキンカレー</span><span class="en">Chicken curry</span></label>
-<label for="b2"><span class="jp">ダール</span><span class="en">Dhal</span></label>
-<label for="b3"><span class="jp">ポルサンボル</span><span class="en">Pol sambol</span></label>
-<label for="b4"><span class="jp">パパダム</span><span class="en">Papadum</span></label>
-<label for="b5"><span class="jp">いんげんカレー</span><span class="en">Green bean curry</span></label>
+<label for="b1"><input class="sr" type="checkbox" id="b1" aria-label="Chicken curry"><span class="jp">チキンカレー</span><span class="en">Chicken curry</span></label>
+<label for="b2"><input class="sr" type="checkbox" id="b2" aria-label="Dhal"><span class="jp">ダール</span><span class="en">Dhal</span></label>
+<label for="b3"><input class="sr" type="checkbox" id="b3" aria-label="Pol sambol"><span class="jp">ポルサンボル</span><span class="en">Pol sambol</span></label>
+<label for="b4"><input class="sr" type="checkbox" id="b4" aria-label="Papadum"><span class="jp">パパダム</span><span class="en">Papadum</span></label>
+<label for="b5"><input class="sr" type="checkbox" id="b5" aria-label="Green bean curry"><span class="jp">いんげんカレー</span><span class="en">Green bean curry</span></label>
 </div>
 <p class="hint"><span class="jp">※ 実際の組み合わせは日替わりです（要確認）</span><span class="en">* Real sides change daily (to confirm)</span></p>
 </div>

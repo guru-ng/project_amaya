@@ -12,7 +12,8 @@
 body{margin:0;background:#15110D;color:#EDE6D6;font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.8}
 .ln{overflow:hidden;background:#15110D}
 .ln a{color:#F2C14E}
-.sr{position:fixed;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
+label{position:relative}
+.sr{position:absolute;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
 .ln .en{display:none}
 .ln:has(#ln-en:checked) .en{display:revert}
 .ln:has(#ln-en:checked) .jp{display:none}
@@ -101,14 +102,6 @@ section{padding:110px 0;position:relative}
 </head>
 <body>
 <div class="ln">
-<input class="sr" type="radio" name="ln-lang" id="ln-jp" aria-label="日本語">
-<input class="sr" type="radio" name="ln-lang" id="ln-en" aria-label="English">
-<input class="sr" type="radio" name="ln-sp" id="s1" aria-label="Cinnamon">
-<input class="sr" type="radio" name="ln-sp" id="s2" aria-label="Curry leaf">
-<input class="sr" type="radio" name="ln-sp" id="s3" aria-label="Coconut">
-<input class="sr" type="radio" name="ln-sp" id="s4" aria-label="Pandan">
-<input class="sr" type="radio" name="ln-sp" id="s5" aria-label="Black pepper">
-<input class="sr" type="radio" name="ln-sp" id="s6" aria-label="Goraka">
 
 <header class="hd">
 <div class="wrap">
@@ -118,7 +111,7 @@ section{padding:110px 0;position:relative}
 <a class="nl" href="#spices"><span class="jp">スパイス</span><span class="en">Spices</span></a>
 <a class="nl" href="#menu"><span class="jp">お料理</span><span class="en">Menu</span></a>
 <a class="nl" href="#visit"><span class="jp">ご来店</span><span class="en">Visit</span></a>
-<div class="lg" role="group" aria-label="Language"><label class="a" for="ln-jp">日本語</label><label class="b" for="ln-en">EN</label></div>
+<div class="lg" role="group" aria-label="Language"><label class="a" for="ln-jp"><input class="sr" type="radio" name="ln-lang" id="ln-jp" aria-label="日本語">日本語</label><label class="b" for="ln-en"><input class="sr" type="radio" name="ln-lang" id="ln-en" aria-label="English">EN</label></div>
 </nav>
 </div>
 </header>
@@ -164,12 +157,12 @@ section{padding:110px 0;position:relative}
 <p class="jp">スリランカ料理を形づくる6つの香り。気になるものを選んでみてください。</p>
 <p class="en">Six scents that shape Sri Lankan food. Pick one to read its story.</p>
 <div class="sp-btns" role="group" aria-label="Spices">
-<label for="s1"><span class="jp">シナモン</span><span class="en">Cinnamon</span></label>
-<label for="s2"><span class="jp">カレーリーフ</span><span class="en">Curry leaf</span></label>
-<label for="s3"><span class="jp">ココナッツ</span><span class="en">Coconut</span></label>
-<label for="s4"><span class="jp">パンダン</span><span class="en">Pandan</span></label>
-<label for="s5"><span class="jp">黒胡椒</span><span class="en">Black pepper</span></label>
-<label for="s6"><span class="jp">ゴラカ</span><span class="en">Goraka</span></label>
+<label for="s1"><input class="sr" type="radio" name="ln-sp" id="s1" aria-label="Cinnamon"><span class="jp">シナモン</span><span class="en">Cinnamon</span></label>
+<label for="s2"><input class="sr" type="radio" name="ln-sp" id="s2" aria-label="Curry leaf"><span class="jp">カレーリーフ</span><span class="en">Curry leaf</span></label>
+<label for="s3"><input class="sr" type="radio" name="ln-sp" id="s3" aria-label="Coconut"><span class="jp">ココナッツ</span><span class="en">Coconut</span></label>
+<label for="s4"><input class="sr" type="radio" name="ln-sp" id="s4" aria-label="Pandan"><span class="jp">パンダン</span><span class="en">Pandan</span></label>
+<label for="s5"><input class="sr" type="radio" name="ln-sp" id="s5" aria-label="Black pepper"><span class="jp">黒胡椒</span><span class="en">Black pepper</span></label>
+<label for="s6"><input class="sr" type="radio" name="ln-sp" id="s6" aria-label="Goraka"><span class="jp">ゴラカ</span><span class="en">Goraka</span></label>
 </div>
 </div>
 <div>

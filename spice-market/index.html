@@ -12,7 +12,8 @@
 body{margin:0;background:#FBF3E4;color:#3A1F12;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.7}
 .site{overflow:hidden}
 .site a{color:#B3361F}
-.sr{position:fixed;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
+label{position:relative}
+.sr{position:absolute;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px;margin:0}
 .site .en{display:none}
 .site:has(#sm-en:checked) .en{display:revert}
 .site:has(#sm-en:checked) .jp{display:none}
@@ -99,11 +100,6 @@ section{padding:96px 0}
 </head>
 <body>
 <div class="site">
-<input class="sr" type="radio" name="sm-lang" id="sm-jp" aria-label="日本語">
-<input class="sr" type="radio" name="sm-lang" id="sm-en" aria-label="English">
-<input class="sr" type="radio" name="sm-tab" id="sm-t1" aria-label="Rice and curry">
-<input class="sr" type="radio" name="sm-tab" id="sm-t2" aria-label="Street food">
-<input class="sr" type="radio" name="sm-tab" id="sm-t3" aria-label="Tea and sweets">
 
 <header class="top">
 <div class="wrap">
@@ -116,7 +112,7 @@ Amaya
 <a class="nl" href="#story"><span class="jp">私たちについて</span><span class="en">Our story</span></a>
 <a class="nl" href="#trip"><span class="jp">スリランカ旅</span><span class="en">Sri Lanka trips</span></a>
 <a class="nl" href="#visit"><span class="jp">アクセス</span><span class="en">Visit</span></a>
-<div class="lang" role="group" aria-label="Language"><label class="l-jp" for="sm-jp">日本語</label><label class="l-en" for="sm-en">EN</label></div>
+<div class="lang" role="group" aria-label="Language"><label class="l-jp" for="sm-jp"><input class="sr" type="radio" name="sm-lang" id="sm-jp" aria-label="日本語">日本語</label><label class="l-en" for="sm-en"><input class="sr" type="radio" name="sm-lang" id="sm-en" aria-label="English">EN</label></div>
 </nav>
 </div>
 </header>
@@ -174,9 +170,9 @@ Amaya
 <div class="wrap">
 <h2 class="sec-h disp"><span class="jp">今日は何を食べる？</span><span class="en">What are you hungry for?</span></h2>
 <div class="tabs" role="group" aria-label="Menu category">
-<label class="tb1" for="sm-t1"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; curry</span></label>
-<label class="tb2" for="sm-t2"><span class="jp">ストリートフード</span><span class="en">Street food</span></label>
-<label class="tb3" for="sm-t3"><span class="jp">紅茶とデザート</span><span class="en">Tea &amp; sweets</span></label>
+<label class="tb1" for="sm-t1"><input class="sr" type="radio" name="sm-tab" id="sm-t1" aria-label="Rice and curry"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; curry</span></label>
+<label class="tb2" for="sm-t2"><input class="sr" type="radio" name="sm-tab" id="sm-t2" aria-label="Street food"><span class="jp">ストリートフード</span><span class="en">Street food</span></label>
+<label class="tb3" for="sm-t3"><input class="sr" type="radio" name="sm-tab" id="sm-t3" aria-label="Tea and sweets"><span class="jp">紅茶とデザート</span><span class="en">Tea &amp; sweets</span></label>
 </div>
 <div class="panel p1">
 <div class="dish"><div class="dot" style="background:#E8A33D"></div><div><h3><span><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></span><small>¥[価格]</small></h3><p class="jp">ごはんにカレー数種と副菜。スリランカの定番ランチ。</p><p class="en">Rice with several curries and sides, the everyday Sri Lankan plate.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
