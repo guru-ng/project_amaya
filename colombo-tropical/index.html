@@ -47,8 +47,6 @@ body{margin:0;background:#FFFBF2;color:#0B3B30;font-family:"M PLUS Rounded 1c",s
 @keyframes drive{0%{transform:translateX(-30%)}45%,55%{transform:translateX(55%)}100%{transform:translateX(-30%)}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:roll 1s linear infinite}
 @keyframes roll{to{transform:rotate(360deg)}}
-.wave{display:block;width:100%;height:80px}
-.strip{background:#0E5C4A;color:#fff;padding:28px 0;overflow:hidden;white-space:nowrap}.strip-in{display:inline-flex;gap:48px;animation:mq 28s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;color:#FFC23D}.strip-in span::after{content:"•";margin-left:48px;color:#fff}@keyframes mq{to{transform:translateX(-50%)}}
 section{padding:96px 0}
 .h2{font-size:clamp(36px,5vw,64px);line-height:1;margin:0 0 14px}
 .builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -147,10 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <svg class="tuk" viewBox="0 0 260 170"><path d="M30 120 L30 60 Q30 30 70 28 L170 28 Q200 30 210 60 L236 110 L236 130 L30 130Z" fill="#FFC23D" stroke="#0B3B30" stroke-width="5"></path><path d="M44 36 L44 22 L180 22 L180 30" fill="#0E5C4A" stroke="#0B3B30" stroke-width="5"></path><path d="M150 40 L196 40 L218 100 L150 100Z" fill="#BFE9F2" stroke="#0B3B30" stroke-width="5"></path><path d="M48 50 L130 50 L130 100 L48 100Z" fill="#FF6B4A" stroke="#0B3B30" stroke-width="5"></path><text x="62" y="84" font-family="sans-serif" font-weight="800" font-size="22" fill="#fff">AMAYA</text><g class="wheel"><circle cx="70" cy="136" r="20" fill="#0B3B30"></circle><circle cx="70" cy="136" r="7" fill="#fff"></circle><path d="M70 120 V152" stroke="#fff" stroke-width="3"></path></g><g class="wheel"><circle cx="206" cy="136" r="20" fill="#0B3B30"></circle><circle cx="206" cy="136" r="7" fill="#fff"></circle><path d="M206 120 V152" stroke="#fff" stroke-width="3"></path></g></svg>
 </div>
 </div>
-<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90 480 -10 720 40 C 960 90 1200 -10 1440 40 L1440 80 L0 80Z" fill="#0E5C4A"></path></svg>
 </header>
-
-<div class="strip" aria-hidden="true"><div class="strip-in"><span>Kottu Roti</span><span>Egg Hoppers</span><span>Pol Sambol</span><span>Devilled Chicken</span><span>Kiri Té</span><span>Kottu Roti</span><span>Egg Hoppers</span><span>Pol Sambol</span><span>Devilled Chicken</span><span>Kiri Té</span></div></div>
 
 <section id="plate">
 <div class="wrap builder-grid">
