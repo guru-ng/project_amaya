@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaya website designs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF3E4;color:#3A1F12;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:64px 24px}
+h1{font-family:Fraunces,serif;font-size:clamp(40px,6vw,72px);line-height:1;margin:0 0 12px}
+p{margin:0 0 40px;max-width:560px}
+.list{display:grid;gap:20px}
+a.opt{display:grid;grid-template-columns:140px 1fr auto;gap:24px;align-items:center;padding:24px;border-radius:24px;text-decoration:none;color:inherit;background:#fff;transition:transform .2s}
+a.opt:hover{transform:translateX(8px)}
+.sw{height:96px;border-radius:16px;display:flex;overflow:hidden}
+.sw span{flex:1}
+h2{margin:0;font-size:24px}
+.go{font-weight:700;color:#B3361F}
+@media (max-width:640px){a.opt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Amaya</h1>
+<p>スリランカ料理アマヤのウェブサイト案です。3つのデザインから選んでください。<br>Three website directions for Amaya. Pick one to open it.</p>
+<div class="list">
+<a class="opt" href="spice-market/"><div class="sw"><span style="background:#FBF3E4"></span><span style="background:#E8A33D"></span><span style="background:#B3361F"></span><span style="background:#3A1F12"></span></div><div><h2>1. Spice Market</h2>あたたかいスパイス市場。手描き風の料理イラストとメニュータブ。</div><span class="go">開く →</span></a>
+<a class="opt" href="colombo-tropical/"><div class="sw"><span style="background:#FFFBF2"></span><span style="background:#FFC23D"></span><span style="background:#FF6B4A"></span><span style="background:#0E5C4A"></span></div><div><h2>2. Colombo Tropical</h2>元気でカラフル。走るトゥクトゥクと「プレートを作る」遊び。</div><span class="go">開く →</span></a>
+<a class="opt" href="lantern-night/"><div class="sw"><span style="background:#15110D"></span><span style="background:#F2C14E"></span><span style="background:#FF8A3D"></span><span style="background:#2E8C6A"></span></div><div><h2>3. Lantern Night</h2>ヴェサックの灯籠がゆれる夜。スパイスの物語を選んで読める。</div><span class="go">開く →</span></a>
+</div>
+</main>
+</body>
+</html>

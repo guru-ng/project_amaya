@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amaya スリランカ料理 | Spice Market</title>
+<meta name="description" content="河内長野のスリランカ料理店アマヤ。本場のライス＆カレー、コットゥ、ホッパー。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF3E4;color:#3A1F12;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.7}
+.site{overflow:hidden}
+.site a{color:#B3361F}
+.sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.site .en{display:none}
+.site:has(#sm-en:checked) .en{display:revert}
+.site:has(#sm-en:checked) .jp{display:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.disp{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:20;background:#FBF3E4;border-bottom:1px solid #EAD9BC}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#3A1F12 !important;font-family:Fraunces,serif;font-weight:900;font-size:26px}
+.nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav a{color:#3A1F12;text-decoration:none;font-weight:700;font-size:15px;padding:10px 0;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:#E8A33D;transition:right .3s}
+.nav a:hover::after{right:0}
+.lang{display:flex;border:2px solid #3A1F12;border-radius:999px;overflow:hidden}
+.lang label{padding:6px 14px;cursor:pointer;font-weight:700;font-size:13px;min-height:36px;display:flex;align-items:center}
+.site:not(:has(#sm-en:checked)) .lang .l-jp,.site:has(#sm-en:checked) .lang .l-en{background:#3A1F12;color:#FBF3E4}
+.hero{position:relative;padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;margin:18px 0 20px;font-weight:900;color:#3A1F12}
+.hero h1 em{font-style:normal;color:#B3361F}
+.hero p.lead{font-size:18px;max-width:520px;margin:0 0 28px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(179,54,31,.25)}
+.btn-main{background:#B3361F;color:#fff !important}
+.btn-gold{background:#E8A33D;color:#3A1F12 !important}
+.btn-line{border:2px solid #3A1F12;color:#3A1F12 !important}
+.plate{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.plate svg{width:100%;height:100%;display:block}
+.spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
+.steam path{stroke-dasharray:6 10;animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+.float{position:absolute;animation:float 6s ease-in-out infinite}
+.f1{top:6%;left:2%}.f2{top:10%;right:4%;animation-delay:1.5s}.f3{bottom:8%;left:8%;animation-delay:3s}.f4{bottom:14%;right:0;animation-delay:2s}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(12deg)}}
+.ticker{background:#3A1F12;color:#F3E1BF;padding:16px 0;overflow:hidden;white-space:nowrap}
+.ticker-in{display:inline-flex;gap:40px;animation:tick 30s linear infinite;font-family:Fraunces,serif;font-size:24px;font-weight:700}
+.ticker-in span::after{content:"✺";margin-left:40px;color:#E8A33D;font-style:normal}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.sec-h{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 16px;font-weight:900}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.sig{font-family:Fraunces,serif;font-size:22px;font-weight:700;color:#B3361F;margin-top:24px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{border-radius:24px;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:18px;font-weight:700;color:#fff;position:relative;overflow:hidden;transition:transform .4s}
+.tile:hover{transform:translateY(-8px)}
+.tile:nth-child(2){margin-top:48px}
+.t1{background:#B3361F}.t2{background:#2F6B3A}.t3{background:#E8A33D;color:#3A1F12}.t4{background:#5A2E1A}
+.tile svg{position:absolute;top:14px;right:14px;width:64px;height:64px;opacity:.9}
+.menu{background:#F3E1BF}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.tabs label{cursor:pointer;padding:12px 22px;border-radius:999px;border:2px solid #3A1F12;font-weight:700;min-height:48px;display:flex;align-items:center;transition:background .2s}
+.tabs label:hover{background:#FBF3E4}
+.site:not(:has(#sm-t2:checked,#sm-t3:checked)) .tabs .tb1,.site:has(#sm-t2:checked) .tabs .tb2,.site:has(#sm-t3:checked) .tabs .tb3{background:#3A1F12;color:#FBF3E4}
+.panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.site:not(:has(#sm-t2:checked,#sm-t3:checked)) .p1,.site:has(#sm-t2:checked) .p2,.site:has(#sm-t3:checked) .p3{display:grid;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dish{background:#FBF3E4;border-radius:20px;padding:22px;display:flex;gap:18px;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+.dish:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(90,46,26,.15)}
+.dot{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center}
+.dish h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dish h3 small{font-family:Fraunces,serif;color:#B3361F;font-size:16px}
+.dish p{margin:4px 0 0;font-size:14px;color:#6B4A36}
+.heat{color:#B3361F;font-size:13px;font-weight:700}
+.note{font-size:13px;color:#7A3A12;margin-top:18px}
+.trip{background:#2F6B3A;color:#F4EDD8;position:relative}
+.trip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.trip .sec-h{color:#fff}
+.route{display:grid;gap:12px}
+.stop{display:flex;align-items:center;gap:14px;background:#3A7A47;border-radius:16px;padding:14px 18px;transition:background .25s,transform .25s}
+.stop:hover{background:#468A54;transform:translateX(8px)}
+.stop i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#E8A33D;color:#3A1F12;display:grid;place-items:center;font-weight:900}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:stretch}
+.card{background:#fff;border-radius:24px;padding:32px}
+.row{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed #E0C9A0}
+.row:last-child{border:0}
+.row b{min-width:96px}
+.map{border-radius:24px;background:#E9DCC0;position:relative;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;padding:24px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{animation:bob 1.6s ease-in-out infinite;transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.foot{background:#3A1F12;color:#E9D7B8;padding:40px 0;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){.hero .wrap,.story .wrap,.trip .wrap,.visit .wrap{grid-template-columns:1fr}.panel{grid-template-columns:1fr}.nav .nl{display:none}section{padding:64px 0}.hero{padding:40px 0 64px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="site">
+<input class="sr" type="radio" name="sm-lang" id="sm-jp" aria-label="日本語">
+<input class="sr" type="radio" name="sm-lang" id="sm-en" aria-label="English">
+<input class="sr" type="radio" name="sm-tab" id="sm-t1" aria-label="Rice and curry">
+<input class="sr" type="radio" name="sm-tab" id="sm-t2" aria-label="Street food">
+<input class="sr" type="radio" name="sm-tab" id="sm-t3" aria-label="Tea and sweets">
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#top">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#E8A33D"></circle><path d="M17 5 C 22 12, 22 22, 17 29 C 12 22, 12 12, 17 5 Z" fill="#B3361F"></path></svg>
+Amaya
+</a>
+<nav class="nav" aria-label="Main">
+<a class="nl" href="#menu"><span class="jp">メニュー</span><span class="en">Menu</span></a>
+<a class="nl" href="#story"><span class="jp">私たちについて</span><span class="en">Our story</span></a>
+<a class="nl" href="#trip"><span class="jp">スリランカ旅</span><span class="en">Sri Lanka trips</span></a>
+<a class="nl" href="#visit"><span class="jp">アクセス</span><span class="en">Visit</span></a>
+<div class="lang" role="group" aria-label="Language"><label class="l-jp" for="sm-jp">日本語</label><label class="l-en" for="sm-en">EN</label></div>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<h1 class="disp"><span class="jp">スパイスが<em>歌う</em>、<br>島のごはん。</span><span class="en">Island food where the <em>spices sing.</em></span></h1>
+<p class="lead jp">ココナッツ、カレーリーフ、焙煎したスパイス。スリランカの家庭の味を、毎日ていねいに手作りしています。</p>
+<p class="lead en">Coconut, curry leaves and freshly roasted spices. Sri Lankan home cooking, made by hand every day.</p>
+<div class="btns">
+<a class="btn btn-main" href="#menu"><span class="jp">メニューを見る</span><span class="en">See the menu</span> →</a>
+<a class="btn btn-line" href="tel:[PHONE]"><span class="jp">電話する</span><span class="en">Call us</span></a>
+</div>
+</div>
+<div class="plate" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<g class="spin"><circle cx="200" cy="210" r="168" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="2 10"></circle></g>
+<circle cx="200" cy="210" r="150" fill="#fff" stroke="#EAD9BC" stroke-width="6"></circle>
+<circle cx="200" cy="210" r="122" fill="#FFF8EC"></circle>
+<ellipse cx="186" cy="212" rx="64" ry="50" fill="#FFFDF6" stroke="#EFE3CB" stroke-width="3"></ellipse>
+<circle cx="276" cy="168" r="34" fill="#E8A33D"></circle><circle cx="270" cy="162" r="6" fill="#C9831F"></circle><circle cx="284" cy="176" r="5" fill="#C9831F"></circle>
+<circle cx="268" cy="256" r="32" fill="#B3361F"></circle><circle cx="262" cy="250" r="6" fill="#7E2414"></circle>
+<circle cx="150" cy="140" r="26" fill="#2F6B3A"></circle><path d="M136 140 h28 M150 126 v28" stroke="#8FBF6A" stroke-width="3"></path>
+<circle cx="132" cy="276" r="24" fill="#D9A15B"></circle><path d="M118 270 q14 -10 28 0" stroke="#A8702E" stroke-width="3" fill="none"></path>
+<path d="M210 120 q10 -8 20 0" stroke="#2F6B3A" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<g class="steam" stroke="#C9A97A" stroke-width="4" fill="none" stroke-linecap="round"><path d="M170 140 q-10 -18 0 -36 q10 -18 0 -36"></path><path d="M196 136 q-10 -18 0 -36 q10 -18 0 -36"></path><path d="M222 140 q-10 -18 0 -36 q10 -18 0 -36"></path></g>
+</svg>
+<svg class="float f1" width="46" height="46" viewBox="0 0 40 40"><path d="M20 4 C 30 10 30 30 20 36 C 10 30 10 10 20 4Z" fill="#2F6B3A"></path><path d="M20 6 V34" stroke="#8FBF6A" stroke-width="2"></path></svg>
+<svg class="float f2" width="40" height="40" viewBox="0 0 40 40"><path d="M8 20 Q20 2 32 20 Q20 38 8 20Z" fill="#B3361F"></path><path d="M30 18 q6 -6 6 -12" stroke="#2F6B3A" stroke-width="3" fill="none"></path></svg>
+<svg class="float f3" width="38" height="38" viewBox="0 0 40 40"><g fill="#8A4B22"><circle cx="20" cy="20" r="5"></circle><ellipse cx="20" cy="8" rx="4" ry="7"></ellipse><ellipse cx="20" cy="32" rx="4" ry="7"></ellipse><ellipse cx="8" cy="20" rx="7" ry="4"></ellipse><ellipse cx="32" cy="20" rx="7" ry="4"></ellipse></g></svg>
+<svg class="float f4" width="34" height="34" viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="12" rx="6" fill="#A86B3C"></rect><path d="M10 20 h20" stroke="#7A4824" stroke-width="2"></path></svg>
+</div>
+</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Rice &amp; Curry</span><span>Kottu Roti</span><span>Egg Hoppers</span><span>Lamprais</span><span>Ceylon Tea</span><span>Watalappan</span><span>Rice &amp; Curry</span><span>Kottu Roti</span><span>Egg Hoppers</span><span>Lamprais</span><span>Ceylon Tea</span><span>Watalappan</span></div></div>
+
+<section class="story" id="story">
+<div class="wrap">
+<div>
+<h2 class="sec-h disp"><span class="jp">アーユボーワン！<br>ようこそアマヤへ。</span><span class="en">Ayubowan!<br>Welcome to Amaya.</span></h2>
+<p class="jp">アマヤはシンハラ語で「やさしさ」を思わせる響き。[オーナーのストーリー：出身地、料理を始めたきっかけ、日本で店を開いた理由などをここに。]</p>
+<p class="en">[Owner's story: where they are from, how they started cooking, and why they opened in Japan.]</p>
+<p class="sig"><span class="jp">毎朝スパイスを焙煎し、ココナッツミルクも手で搾っています。</span><span class="en">We roast spices every morning and press our own coconut milk.</span></p>
+</div>
+<div class="collage" aria-hidden="true">
+<div class="tile t1"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="none" stroke="#fff" stroke-width="3"></circle><circle cx="32" cy="36" r="10" fill="#FFD27A"></circle></svg><span class="jp">エッグホッパー</span><span class="en">Egg hoppers</span></div>
+<div class="tile t2"><svg viewBox="0 0 64 64"><path d="M32 8 C 50 20 50 44 32 56 C 14 44 14 20 32 8Z" fill="none" stroke="#fff" stroke-width="3"></path><path d="M32 12 V52" stroke="#fff" stroke-width="2"></path></svg><span class="jp">カレーリーフ</span><span class="en">Curry leaves</span></div>
+<div class="tile t3"><svg viewBox="0 0 64 64"><path d="M14 30 h36 v6 a18 18 0 0 1 -36 0z" fill="none" stroke="#3A1F12" stroke-width="3"></path><path d="M50 34 h6 a5 5 0 0 1 0 10 h-8" fill="none" stroke="#3A1F12" stroke-width="3"></path></svg><span class="jp">セイロンティー</span><span class="en">Ceylon tea</span></div>
+<div class="tile t4"><svg viewBox="0 0 64 64"><path d="M10 40 L32 16 L54 40" fill="none" stroke="#fff" stroke-width="3"></path><path d="M18 40 v10 h28 v-10" fill="none" stroke="#fff" stroke-width="3"></path></svg><span class="jp">家庭の味</span><span class="en">Home cooking</span></div>
+</div>
+</div>
+</section>
+
+<section class="menu" id="menu">
+<div class="wrap">
+<h2 class="sec-h disp"><span class="jp">今日は何を食べる？</span><span class="en">What are you hungry for?</span></h2>
+<div class="tabs" role="group" aria-label="Menu category">
+<label class="tb1" for="sm-t1"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; curry</span></label>
+<label class="tb2" for="sm-t2"><span class="jp">ストリートフード</span><span class="en">Street food</span></label>
+<label class="tb3" for="sm-t3"><span class="jp">紅茶とデザート</span><span class="en">Tea &amp; sweets</span></label>
+</div>
+<div class="panel p1">
+<div class="dish"><div class="dot" style="background:#E8A33D"></div><div><h3><span><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></span><small>¥[価格]</small></h3><p class="jp">ごはんにカレー数種と副菜。スリランカの定番ランチ。</p><p class="en">Rice with several curries and sides, the everyday Sri Lankan plate.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#D9A15B"></div><div><h3><span><span class="jp">ダール・カレー</span><span class="en">Dhal Curry</span></span><small>¥[価格]</small></h3><p class="jp">レンズ豆をココナッツミルクで優しく煮込んで。</p><p class="en">Red lentils gently simmered in coconut milk.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#5A2E1A"></div><div><h3><span><span class="jp">ランプライス</span><span class="en">Lamprais</span></span><small>¥[価格]</small></h3><p class="jp">バナナの葉で包んで焼き上げる、特別な一皿。</p><p class="en">A festive plate baked in a banana leaf.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#B3361F"></div><div><h3><span><span class="jp">デビルド・チキン</span><span class="en">Devilled Chicken</span></span><small>¥[価格]</small></h3><p class="jp">甘辛く炒めた、ビールにも合う人気メニュー。</p><p class="en">Sweet, spicy stir-fried chicken. Great with a cold beer.</p><span class="heat"><span class="jp">辛さ ●●●</span><span class="en">Heat ●●●</span></span></div></div>
+</div>
+<div class="panel p2">
+<div class="dish"><div class="dot" style="background:#B3361F"></div><div><h3><span><span class="jp">コットゥ・ロティ</span><span class="en">Kottu Roti</span></span><small>¥[価格]</small></h3><p class="jp">刻んだロティと野菜を鉄板でリズミカルに炒めて。</p><p class="en">Chopped roti and vegetables, stir-fried with that famous clatter.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#E8A33D"></div><div><h3><span><span class="jp">エッグホッパー</span><span class="en">Egg Hoppers</span></span><small>¥[価格]</small></h3><p class="jp">お椀形の米粉クレープに半熟卵。</p><p class="en">Bowl-shaped rice crêpe with a soft egg in the middle.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#F3E1BF;border:2px solid #D9A15B"></div><div><h3><span><span class="jp">ストリングホッパー</span><span class="en">String Hoppers</span></span><small>¥[価格]</small></h3><p class="jp">米粉の細麺を蒸して、カレーと一緒に。</p><p class="en">Steamed rice-noodle nests, served with curry.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
+<div class="dish"><div class="dot" style="background:#A86B3C"></div><div><h3><span><span class="jp">パリップ・ワデ</span><span class="en">Parippu Vadai</span></span><small>¥[価格]</small></h3><p class="jp">豆のサクサク揚げ。おやつにもおつまみにも。</p><p class="en">Crispy lentil fritters, a snack or a side.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
+</div>
+<div class="panel p3">
+<div class="dish"><div class="dot" style="background:#7A3A12"></div><div><h3><span><span class="jp">セイロンティー</span><span class="en">Ceylon Tea</span></span><small>¥[価格]</small></h3><p class="jp">高地で育った香り高い紅茶。</p><p class="en">Fragrant tea from the hill country.</p></div></div>
+<div class="dish"><div class="dot" style="background:#E9D7B8"></div><div><h3><span><span class="jp">キリテー（ミルクティー）</span><span class="en">Kiri Té (Milk Tea)</span></span><small>¥[価格]</small></h3><p class="jp">甘くて濃い、スリランカ式ミルクティー。</p><p class="en">Strong, sweet Sri Lankan milk tea.</p></div></div>
+<div class="dish"><div class="dot" style="background:#8A4B22"></div><div><h3><span><span class="jp">ワタラッパン</span><span class="en">Watalappan</span></span><small>¥[価格]</small></h3><p class="jp">ココナッツとジャガリーのスパイスプリン。</p><p class="en">Spiced coconut and jaggery custard.</p></div></div>
+<div class="dish"><div class="dot" style="background:#E77A8E"></div><div><h3><span><span class="jp">ファルーダ</span><span class="en">Faluda</span></span><small>¥[価格]</small></h3><p class="jp">ローズシロップとミルクの華やかなドリンク。</p><p class="en">Rose syrup, milk and basil seeds.</p></div></div>
+</div>
+<p class="note"><span class="jp">※ メニュー・価格はデザイン用のサンプルです。オーナー確認後に差し替えます。</span><span class="en">* Menu and prices are design samples, to be confirmed with the owner.</span></p>
+</div>
+</section>
+
+<section class="trip" id="trip">
+<div class="wrap">
+<div>
+<h2 class="sec-h disp"><span class="jp">スリランカへの旅、<br>ご案内します。</span><span class="en">Let us show you<br>Sri Lanka.</span></h2>
+<p class="jp">オーナーが案内するスリランカ旅行のご相談も受け付けています。[内容・料金は準備中]</p>
+<p class="en">Ask the owner about guided trips to Sri Lanka. [Details coming soon]</p>
+<a class="btn btn-gold" href="#visit"><span class="jp">旅の相談をする</span><span class="en">Ask about a trip</span> →</a>
+</div>
+<div class="route">
+<div class="stop"><i>1</i><span><span class="jp">コロンボ：海辺の街と屋台</span><span class="en">Colombo: seaside city and street stalls</span></span></div>
+<div class="stop"><i>2</i><span><span class="jp">キャンディ：仏歯寺と古都</span><span class="en">Kandy: Temple of the Tooth</span></span></div>
+<div class="stop"><i>3</i><span><span class="jp">ヌワラエリヤ：紅茶畑</span><span class="en">Nuwara Eliya: tea country</span></span></div>
+<div class="stop"><i>4</i><span><span class="jp">ゴール：城塞と夕日</span><span class="en">Galle: the fort at sunset</span></span></div>
+</div>
+</div>
+</section>
+
+<section class="visit" id="visit">
+<div class="wrap">
+<div class="card">
+<h2 class="sec-h disp" style="font-size:40px"><span class="jp">お待ちしています</span><span class="en">Come hungry</span></h2>
+<div class="row"><b><span class="jp">住所</span><span class="en">Address</span></b><span><span class="jp">大阪府河内長野市 [住所]</span><span class="en">[Address], Kawachinagano, Osaka</span></span></div>
+<div class="row"><b><span class="jp">最寄駅</span><span class="en">Station</span></b><span><span class="jp">南海「千代田駅」徒歩約3分*</span><span class="en">About 3 min from Nankai Chiyoda Station*</span></span></div>
+<div class="row"><b><span class="jp">営業時間</span><span class="en">Hours</span></b><span>[11:00–15:00 / 17:00–22:00]</span></div>
+<div class="row"><b><span class="jp">定休日</span><span class="en">Closed</span></b><span>[定休日]</span></div>
+<div class="row"><b><span class="jp">電話</span><span class="en">Phone</span></b><a href="tel:[PHONE]">[電話番号]</a></div>
+<p class="note">* <span class="jp">住所・営業時間はオーナーに確認予定です。</span><span class="en">Address and hours to be confirmed with the owner.</span></p>
+</div>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Amaya+Kawachinagano" aria-label="Google Maps">
+<svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="360" fill="#E9DCC0"></rect><path d="M0 250 C120 230 220 280 500 200" stroke="#fff" stroke-width="18" fill="none"></path><path d="M180 0 C190 120 160 240 210 360" stroke="#fff" stroke-width="12" fill="none"></path><path d="M0 120 L500 90" stroke="#B9A57E" stroke-width="4" stroke-dasharray="14 8"></path><circle cx="360" cy="96" r="10" fill="#3A1F12"></circle><text x="376" y="80" font-size="14" fill="#3A1F12" font-family="sans-serif">Chiyoda Sta.</text><path d="M210 360" ></path><g class="pin"><path d="M260 210 c-26 0 -40 -20 -40 -38 a40 40 0 0 1 80 0 c0 18 -14 38 -40 38z" fill="#B3361F"></path><circle cx="260" cy="172" r="14" fill="#FBF3E4"></circle></g></svg>
+<span class="btn btn-main" style="position:relative"><span class="jp">Googleマップで開く</span><span class="en">Open in Google Maps</span></span>
+</a>
+</div>
+</section>
+
+<footer class="foot">
+<div class="wrap"><span>© Amaya Sri Lankan Restaurant · Kawachinagano</span><span>Instagram · LINE <span class="jp">（準備中）</span><span class="en">(coming soon)</span></span></div>
+</footer>
+</div>
+</body>
+</html>
