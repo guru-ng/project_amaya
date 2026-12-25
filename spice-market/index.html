@@ -41,14 +41,14 @@ label{position:relative}
 .btn-gold{background:#E8A33D;color:#3A1F12 !important}
 .btn-line{border:2px solid #3A1F12;color:#3A1F12 !important}
 .plate{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
-.plate svg{width:100%;height:100%;display:block}
+.ring{position:absolute;inset:0;width:100%;height:100%}
+.hero-photo{position:absolute;inset:7%;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 24px 50px rgba(90,46,26,.22)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:68% 50%;display:block}
+.float{z-index:2}
 .spin{transform-origin:50% 50%;animation:spin 60s linear infinite}
-.steam path{stroke-dasharray:6 10;animation:steam 3s ease-in-out infinite}
-.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
 .float{position:absolute;animation:float 6s ease-in-out infinite}
 .f1{top:6%;left:2%}.f2{top:10%;right:4%;animation-delay:1.5s}.f3{bottom:8%;left:8%;animation-delay:3s}.f4{bottom:14%;right:0;animation-delay:2s}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(12deg)}}
 section{padding:96px 0}
 .sec-h{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 16px;font-weight:900}
@@ -59,7 +59,9 @@ section{padding:96px 0}
 .tile:hover{transform:translateY(-8px)}
 .tile:nth-child(2){margin-top:48px}
 .t1{background:#B3361F}.t2{background:#2F6B3A}.t3{background:#E8A33D;color:#3A1F12}.t4{background:#5A2E1A}
-.tile svg{position:absolute;top:14px;right:14px;width:64px;height:64px;opacity:.9}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.06)}
+.tl{position:relative;background:#FBF3E4;color:#3A1F12;padding:6px 12px;border-radius:999px;font-size:14px}
 .menu{background:#F3E1BF}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
 .tabs label{cursor:pointer;padding:12px 22px;border-radius:999px;border:2px solid #3A1F12;font-weight:700;min-height:48px;display:flex;align-items:center;transition:background .2s}
@@ -68,13 +70,13 @@ section{padding:96px 0}
 .panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .site:not(:has(#sm-t2:checked,#sm-t3:checked)) .p1,.site:has(#sm-t2:checked) .p2,.site:has(#sm-t3:checked) .p3{display:grid;animation:rise .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.dish{background:#FBF3E4;border-radius:20px;padding:22px;display:flex;gap:18px;align-items:flex-start;transition:transform .25s,box-shadow .25s}
+.dish{background:#FBF3E4;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.dimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.dtx{padding:20px 22px 24px}
 .dish:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(90,46,26,.15)}
-.dot{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center}
 .dish h3{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .dish h3 small{font-family:Fraunces,serif;color:#B3361F;font-size:16px}
 .dish p{margin:4px 0 0;font-size:14px;color:#6B4A36}
-.heat{color:#B3361F;font-size:13px;font-weight:700}
 .note{font-size:13px;color:#7A3A12;margin-top:18px}
 .trip{background:#2F6B3A;color:#F4EDD8;position:relative}
 .trip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -128,23 +130,13 @@ Amaya
 <a class="btn btn-line" href="tel:[PHONE]"><span class="jp">電話する</span><span class="en">Call us</span></a>
 </div>
 </div>
-<div class="plate" aria-hidden="true">
-<svg viewBox="0 0 400 400">
-<g class="spin"><circle cx="200" cy="210" r="168" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="2 10"></circle></g>
-<circle cx="200" cy="210" r="150" fill="#fff" stroke="#EAD9BC" stroke-width="6"></circle>
-<circle cx="200" cy="210" r="122" fill="#FFF8EC"></circle>
-<ellipse cx="186" cy="212" rx="64" ry="50" fill="#FFFDF6" stroke="#EFE3CB" stroke-width="3"></ellipse>
-<circle cx="276" cy="168" r="34" fill="#E8A33D"></circle><circle cx="270" cy="162" r="6" fill="#C9831F"></circle><circle cx="284" cy="176" r="5" fill="#C9831F"></circle>
-<circle cx="268" cy="256" r="32" fill="#B3361F"></circle><circle cx="262" cy="250" r="6" fill="#7E2414"></circle>
-<circle cx="150" cy="140" r="26" fill="#2F6B3A"></circle><path d="M136 140 h28 M150 126 v28" stroke="#8FBF6A" stroke-width="3"></path>
-<circle cx="132" cy="276" r="24" fill="#D9A15B"></circle><path d="M118 270 q14 -10 28 0" stroke="#A8702E" stroke-width="3" fill="none"></path>
-<path d="M210 120 q10 -8 20 0" stroke="#2F6B3A" stroke-width="5" fill="none" stroke-linecap="round"></path>
-<g class="steam" stroke="#C9A97A" stroke-width="4" fill="none" stroke-linecap="round"><path d="M170 140 q-10 -18 0 -36 q10 -18 0 -36"></path><path d="M196 136 q-10 -18 0 -36 q10 -18 0 -36"></path><path d="M222 140 q-10 -18 0 -36 q10 -18 0 -36"></path></g>
-</svg>
-<svg class="float f1" width="46" height="46" viewBox="0 0 40 40"><path d="M20 4 C 30 10 30 30 20 36 C 10 30 10 10 20 4Z" fill="#2F6B3A"></path><path d="M20 6 V34" stroke="#8FBF6A" stroke-width="2"></path></svg>
-<svg class="float f2" width="40" height="40" viewBox="0 0 40 40"><path d="M8 20 Q20 2 32 20 Q20 38 8 20Z" fill="#B3361F"></path><path d="M30 18 q6 -6 6 -12" stroke="#2F6B3A" stroke-width="3" fill="none"></path></svg>
-<svg class="float f3" width="38" height="38" viewBox="0 0 40 40"><g fill="#8A4B22"><circle cx="20" cy="20" r="5"></circle><ellipse cx="20" cy="8" rx="4" ry="7"></ellipse><ellipse cx="20" cy="32" rx="4" ry="7"></ellipse><ellipse cx="8" cy="20" rx="7" ry="4"></ellipse><ellipse cx="32" cy="20" rx="7" ry="4"></ellipse></g></svg>
-<svg class="float f4" width="34" height="34" viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="12" rx="6" fill="#A86B3C"></rect><path d="M10 20 h20" stroke="#7A4824" stroke-width="2"></path></svg>
+<div class="plate">
+<svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><g class="spin"><circle cx="200" cy="200" r="194" fill="none" stroke="#E8A33D" stroke-width="3" stroke-dasharray="2 12"></circle></g></svg>
+<div class="hero-photo"><img src="../img/amaya-set.jpg" alt="アマヤセット：ごはん、ダール、野菜のおかず、パパダム、スープ"></div>
+<svg aria-hidden="true" class="float f1" width="46" height="46" viewBox="0 0 40 40"><path d="M20 4 C 30 10 30 30 20 36 C 10 30 10 10 20 4Z" fill="#2F6B3A"></path><path d="M20 6 V34" stroke="#8FBF6A" stroke-width="2"></path></svg>
+<svg aria-hidden="true" class="float f2" width="40" height="40" viewBox="0 0 40 40"><path d="M8 20 Q20 2 32 20 Q20 38 8 20Z" fill="#B3361F"></path><path d="M30 18 q6 -6 6 -12" stroke="#2F6B3A" stroke-width="3" fill="none"></path></svg>
+<svg aria-hidden="true" class="float f3" width="38" height="38" viewBox="0 0 40 40"><g fill="#8A4B22"><circle cx="20" cy="20" r="5"></circle><ellipse cx="20" cy="8" rx="4" ry="7"></ellipse><ellipse cx="20" cy="32" rx="4" ry="7"></ellipse><ellipse cx="8" cy="20" rx="7" ry="4"></ellipse><ellipse cx="32" cy="20" rx="7" ry="4"></ellipse></g></svg>
+<svg aria-hidden="true" class="float f4" width="34" height="34" viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="12" rx="6" fill="#A86B3C"></rect><path d="M10 20 h20" stroke="#7A4824" stroke-width="2"></path></svg>
 </div>
 </div>
 </section>
@@ -157,11 +149,11 @@ Amaya
 <p class="en">[Owner's story: where they are from, how they started cooking, and why they opened in Japan.]</p>
 <p class="sig"><span class="jp">毎朝スパイスを焙煎し、ココナッツミルクも手で搾っています。</span><span class="en">We roast spices every morning and press our own coconut milk.</span></p>
 </div>
-<div class="collage" aria-hidden="true">
-<div class="tile t1"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="none" stroke="#fff" stroke-width="3"></circle><circle cx="32" cy="36" r="10" fill="#FFD27A"></circle></svg><span class="jp">エッグホッパー</span><span class="en">Egg hoppers</span></div>
-<div class="tile t2"><svg viewBox="0 0 64 64"><path d="M32 8 C 50 20 50 44 32 56 C 14 44 14 20 32 8Z" fill="none" stroke="#fff" stroke-width="3"></path><path d="M32 12 V52" stroke="#fff" stroke-width="2"></path></svg><span class="jp">カレーリーフ</span><span class="en">Curry leaves</span></div>
-<div class="tile t3"><svg viewBox="0 0 64 64"><path d="M14 30 h36 v6 a18 18 0 0 1 -36 0z" fill="none" stroke="#3A1F12" stroke-width="3"></path><path d="M50 34 h6 a5 5 0 0 1 0 10 h-8" fill="none" stroke="#3A1F12" stroke-width="3"></path></svg><span class="jp">セイロンティー</span><span class="en">Ceylon tea</span></div>
-<div class="tile t4"><svg viewBox="0 0 64 64"><path d="M10 40 L32 16 L54 40" fill="none" stroke="#fff" stroke-width="3"></path><path d="M18 40 v10 h28 v-10" fill="none" stroke="#fff" stroke-width="3"></path></svg><span class="jp">家庭の味</span><span class="en">Home cooking</span></div>
+<div class="collage">
+<div class="tile t1"><img src="../img/roti-chicken.jpg" alt="ロティ＆カレー"><span class="tl"><span class="jp">ロティ＆カレー</span><span class="en">Roti &amp; curry</span></span></div>
+<div class="tile t2"><img src="../img/kottu.jpg" alt="コットゥ・ロティ"><span class="tl"><span class="jp">コットゥ・ロティ</span><span class="en">Kottu roti</span></span></div>
+<div class="tile t3"><img src="../img/chai.jpg" alt="チャイ"><span class="tl"><span class="jp">チャイ</span><span class="en">Chai</span></span></div>
+<div class="tile t4"><img src="../img/rice-curry-tall.jpg" alt="ライス＆カレー"><span class="tl"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; curry</span></span></div>
 </div>
 </div>
 </section>
@@ -170,29 +162,23 @@ Amaya
 <div class="wrap">
 <h2 class="sec-h disp"><span class="jp">今日は何を食べる？</span><span class="en">What are you hungry for?</span></h2>
 <div class="tabs" role="group" aria-label="Menu category">
-<label class="tb1" for="sm-t1"><input class="sr" type="radio" name="sm-tab" id="sm-t1" aria-label="Rice and curry"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; curry</span></label>
-<label class="tb2" for="sm-t2"><input class="sr" type="radio" name="sm-tab" id="sm-t2" aria-label="Street food"><span class="jp">ストリートフード</span><span class="en">Street food</span></label>
-<label class="tb3" for="sm-t3"><input class="sr" type="radio" name="sm-tab" id="sm-t3" aria-label="Tea and sweets"><span class="jp">紅茶とデザート</span><span class="en">Tea &amp; sweets</span></label>
+<label class="tb1" for="sm-t1"><input class="sr" type="radio" name="sm-tab" id="sm-t1" aria-label="Rice and curry"><span class="jp">セット＆カレー</span><span class="en">Sets &amp; curry</span></label>
+<label class="tb2" for="sm-t2"><input class="sr" type="radio" name="sm-tab" id="sm-t2" aria-label="Street food"><span class="jp">ロティ＆コットゥ</span><span class="en">Roti &amp; kottu</span></label>
+<label class="tb3" for="sm-t3"><input class="sr" type="radio" name="sm-tab" id="sm-t3" aria-label="Tea and sweets"><span class="jp">ドリンク</span><span class="en">Drinks</span></label>
 </div>
 <div class="panel p1">
-<div class="dish"><div class="dot" style="background:#E8A33D"></div><div><h3><span><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></span><small>¥[価格]</small></h3><p class="jp">ごはんにカレー数種と副菜。スリランカの定番ランチ。</p><p class="en">Rice with several curries and sides, the everyday Sri Lankan plate.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#D9A15B"></div><div><h3><span><span class="jp">ダール・カレー</span><span class="en">Dhal Curry</span></span><small>¥[価格]</small></h3><p class="jp">レンズ豆をココナッツミルクで優しく煮込んで。</p><p class="en">Red lentils gently simmered in coconut milk.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#5A2E1A"></div><div><h3><span><span class="jp">ランプライス</span><span class="en">Lamprais</span></span><small>¥[価格]</small></h3><p class="jp">バナナの葉で包んで焼き上げる、特別な一皿。</p><p class="en">A festive plate baked in a banana leaf.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#B3361F"></div><div><h3><span><span class="jp">デビルド・チキン</span><span class="en">Devilled Chicken</span></span><small>¥[価格]</small></h3><p class="jp">甘辛く炒めた、ビールにも合う人気メニュー。</p><p class="en">Sweet, spicy stir-fried chicken. Great with a cold beer.</p><span class="heat"><span class="jp">辛さ ●●●</span><span class="en">Heat ●●●</span></span></div></div>
+<div class="dish"><img class="dimg" src="../img/amaya-set.jpg" alt="アマヤセット"><div class="dtx"><h3><span><span class="jp">アマヤセット</span><span class="en">Amaya Set</span></span><small>¥[価格]</small></h3><p class="jp">ごはんのまわりにカレーと野菜のおかず、パパダム。スープ付き。</p><p class="en">Rice ringed with curries, vegetable sides and papadum, with soup.</p></div></div>
+<div class="dish"><img class="dimg" src="../img/rice-curry.jpg" alt="ライス＆カレー"><div class="dtx"><h3><span><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></span><small>¥[価格]</small></h3><p class="jp">カレー、ダール、パパダムをごはんと一緒に。</p><p class="en">Curry, dhal and papadum with rice.</p></div></div>
 </div>
 <div class="panel p2">
-<div class="dish"><div class="dot" style="background:#B3361F"></div><div><h3><span><span class="jp">コットゥ・ロティ</span><span class="en">Kottu Roti</span></span><small>¥[価格]</small></h3><p class="jp">刻んだロティと野菜を鉄板でリズミカルに炒めて。</p><p class="en">Chopped roti and vegetables, stir-fried with that famous clatter.</p><span class="heat"><span class="jp">辛さ ●●○</span><span class="en">Heat ●●○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#E8A33D"></div><div><h3><span><span class="jp">エッグホッパー</span><span class="en">Egg Hoppers</span></span><small>¥[価格]</small></h3><p class="jp">お椀形の米粉クレープに半熟卵。</p><p class="en">Bowl-shaped rice crêpe with a soft egg in the middle.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#F3E1BF;border:2px solid #D9A15B"></div><div><h3><span><span class="jp">ストリングホッパー</span><span class="en">String Hoppers</span></span><small>¥[価格]</small></h3><p class="jp">米粉の細麺を蒸して、カレーと一緒に。</p><p class="en">Steamed rice-noodle nests, served with curry.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
-<div class="dish"><div class="dot" style="background:#A86B3C"></div><div><h3><span><span class="jp">パリップ・ワデ</span><span class="en">Parippu Vadai</span></span><small>¥[価格]</small></h3><p class="jp">豆のサクサク揚げ。おやつにもおつまみにも。</p><p class="en">Crispy lentil fritters, a snack or a side.</p><span class="heat"><span class="jp">辛さ ●○○</span><span class="en">Heat ●○○</span></span></div></div>
+<div class="dish"><img class="dimg" src="../img/kottu.jpg" alt="コットゥ・ロティ"><div class="dtx"><h3><span><span class="jp">コットゥ・ロティ</span><span class="en">Kottu Roti</span></span><small>¥[価格]</small></h3><p class="jp">刻んだロティを肉と野菜と一緒に鉄板で炒めて。</p><p class="en">Chopped roti stir-fried with meat and vegetables.</p></div></div>
+<div class="dish"><img class="dimg" src="../img/roti-chicken.jpg" alt="ロティ＆カレー"><div class="dtx"><h3><span><span class="jp">ロティ＆カレー</span><span class="en">Roti &amp; Curry</span></span><small>¥[価格]</small></h3><p class="jp">焼きたてのロティに、カレーとダールを添えて。</p><p class="en">Fresh roti with curry and dhal on the side.</p></div></div>
 </div>
 <div class="panel p3">
-<div class="dish"><div class="dot" style="background:#7A3A12"></div><div><h3><span><span class="jp">セイロンティー</span><span class="en">Ceylon Tea</span></span><small>¥[価格]</small></h3><p class="jp">高地で育った香り高い紅茶。</p><p class="en">Fragrant tea from the hill country.</p></div></div>
-<div class="dish"><div class="dot" style="background:#E9D7B8"></div><div><h3><span><span class="jp">キリテー（ミルクティー）</span><span class="en">Kiri Té (Milk Tea)</span></span><small>¥[価格]</small></h3><p class="jp">甘くて濃い、スリランカ式ミルクティー。</p><p class="en">Strong, sweet Sri Lankan milk tea.</p></div></div>
-<div class="dish"><div class="dot" style="background:#8A4B22"></div><div><h3><span><span class="jp">ワタラッパン</span><span class="en">Watalappan</span></span><small>¥[価格]</small></h3><p class="jp">ココナッツとジャガリーのスパイスプリン。</p><p class="en">Spiced coconut and jaggery custard.</p></div></div>
-<div class="dish"><div class="dot" style="background:#E77A8E"></div><div><h3><span><span class="jp">ファルーダ</span><span class="en">Faluda</span></span><small>¥[価格]</small></h3><p class="jp">ローズシロップとミルクの華やかなドリンク。</p><p class="en">Rose syrup, milk and basil seeds.</p></div></div>
+<div class="dish"><img class="dimg" src="../img/mango-lassi-close.jpg" alt="マンゴーラッシー"><div class="dtx"><h3><span><span class="jp">マンゴーラッシー</span><span class="en">Mango Lassi</span></span><small>¥[価格]</small></h3><p class="jp">マンゴーとヨーグルトの、なめらかで冷たい一杯。</p><p class="en">Smooth, cold mango and yogurt.</p></div></div>
+<div class="dish"><img class="dimg" src="../img/chai.jpg" alt="チャイ"><div class="dtx"><h3><span><span class="jp">チャイ</span><span class="en">Chai</span></span><small>¥[価格]</small></h3><p class="jp">スパイスの香るあたたかいミルクティー。</p><p class="en">Warm milk tea with spices.</p></div></div>
 </div>
-<p class="note"><span class="jp">※ メニュー・価格はデザイン用のサンプルです。オーナー確認後に差し替えます。</span><span class="en">* Menu and prices are design samples, to be confirmed with the owner.</span></p>
+<p class="note"><span class="jp">※ 価格はオーナーに確認中です。</span><span class="en">* Prices to be confirmed with the owner.</span></p>
 </div>
 </section>
 

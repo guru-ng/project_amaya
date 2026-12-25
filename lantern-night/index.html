@@ -55,9 +55,7 @@ section{padding:110px 0;position:relative}
 .intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .frame{aspect-ratio:4/5;border-radius:220px 220px 24px 24px;border:1px solid rgba(242,193,78,.5);padding:14px;position:relative}
 .frame-in{width:100%;height:100%;border-radius:210px 210px 16px 16px;background:#B8432F;display:grid;place-items:center;overflow:hidden}
-.frame svg{width:70%}
-.rot{transform-origin:50% 50%;animation:rot 40s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
+.frame-in img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
 .spices{background:#1E1813}
 .wheel-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .sp-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
@@ -70,9 +68,10 @@ section{padding:110px 0;position:relative}
 .sp-card h3{font-size:40px;margin:12px 0 8px;color:#FFF6E0}
 .sp-card .si{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:rgba(242,193,78,.12)}
 .menu-row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 24px 28px;max-width:1160px;margin:24px auto 0;scrollbar-color:#F2C14E transparent}
-.course{flex:0 0 300px;scroll-snap-align:start;border-radius:26px;padding:28px;background:#2A2018;position:relative;overflow:hidden;transition:transform .35s,background .35s}
+.course{flex:0 0 300px;scroll-snap-align:start;border-radius:26px;padding:0 28px 28px;background:#2A2018;position:relative;overflow:hidden;transition:transform .35s,background .35s}
 .course:hover{transform:translateY(-8px);background:#33271D}
-.num{font-family:"Cormorant Garamond",serif;font-size:56px;color:#F2C14E;line-height:1}
+.course .ph{display:block;width:calc(100% + 56px);margin:0 -28px 20px;aspect-ratio:4/3;object-fit:cover}
+.num{font-family:"Cormorant Garamond",serif;font-size:40px;color:#F2C14E;line-height:1}
 .course h3{font-size:22px;margin:14px 0 6px;color:#FFF6E0}
 .course p{font-size:14px;color:#C9BDA8;margin:0}
 .course .pr{margin-top:18px;color:#F2C14E;font-family:"Cormorant Garamond",serif;font-size:20px}
@@ -139,7 +138,7 @@ section{padding:110px 0;position:relative}
 
 <section class="intro" id="story">
 <div class="wrap">
-<div class="frame" aria-hidden="true"><div class="frame-in"><svg viewBox="0 0 200 200"><g class="rot" fill="none" stroke="#FFF1C1" stroke-width="1.5"><circle cx="100" cy="100" r="80"></circle><circle cx="100" cy="100" r="60" stroke-dasharray="4 6"></circle><path d="M100 20 C 120 60 120 140 100 180 C 80 140 80 60 100 20Z"></path><path d="M20 100 C 60 80 140 80 180 100 C 140 120 60 120 20 100Z"></path><path d="M43 43 C 80 70 120 130 157 157 M157 43 C 120 70 80 130 43 157"></path></g><circle cx="100" cy="100" r="14" fill="#F2C14E"></circle></svg></div></div>
+<div class="frame"><div class="frame-in"><img src="../img/amaya-set-mutton.jpg" alt="アマヤセットとマトンカレー"></div></div>
 <div>
 <h2 class="h2 serif"><span class="jp mincho">遠い島の台所から、<br>あなたのテーブルへ。</span><span class="en">From an island kitchen to your table.</span></h2>
 <p class="jp">[オーナーの物語：故郷の町、家族に教わった料理、日本で伝えたいこと。2〜3文で。]</p>
@@ -182,14 +181,14 @@ section{padding:110px 0;position:relative}
 <p class="swipe"><span class="jp">← 横にスクロール →</span><span class="en">← scroll sideways →</span></p>
 </div>
 <div class="menu-row">
-<article class="course"><div class="num">01</div><h3 class="mincho"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></h3><p class="jp">日替わりのカレーと副菜を、ひと皿に。</p><p class="en">The day's curries and sides on one plate.</p><div class="pr">¥[価格]</div></article>
-<article class="course"><div class="num">02</div><h3 class="mincho"><span class="jp">エッグホッパー</span><span class="en">Egg Hoppers</span></h3><p class="jp">お椀形の米粉クレープ。ルヌミリスと一緒に。</p><p class="en">Rice-flour bowls, with lunu miris relish.</p><div class="pr">¥[価格]</div></article>
-<article class="course"><div class="num">03</div><h3 class="mincho"><span class="jp">コットゥ・ロティ</span><span class="en">Kottu Roti</span></h3><p class="jp">鉄板の音が響く、夜の名物。</p><p class="en">The griddle's rhythm, a night-time favourite.</p><div class="pr">¥[価格]</div></article>
-<article class="course"><div class="num">04</div><h3 class="mincho"><span class="jp">アンブルティヤル</span><span class="en">Ambul Thiyal</span></h3><p class="jp">ゴラカで仕上げる、酸味のある魚カレー。</p><p class="en">Sour fish curry finished with goraka.</p><div class="pr">¥[価格]</div></article>
-<article class="course"><div class="num">05</div><h3 class="mincho"><span class="jp">ランプライス</span><span class="en">Lamprais</span></h3><p class="jp">バナナの葉の包み焼き。</p><p class="en">Baked in a banana leaf parcel.</p><div class="pr">¥[価格]</div></article>
-<article class="course"><div class="num">06</div><h3 class="mincho"><span class="jp">ワタラッパンと紅茶</span><span class="en">Watalappan &amp; Tea</span></h3><p class="jp">スパイスプリンとセイロンティーで締めくくり。</p><p class="en">Spiced coconut custard with Ceylon tea to close.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/amaya-set-mutton.jpg" alt="アマヤセット"><div class="num">01</div><h3 class="mincho"><span class="jp">アマヤセット</span><span class="en">Amaya Set</span></h3><p class="jp">カレー、ダール、野菜のおかずを一皿に。</p><p class="en">Curries, dhal and vegetable sides on one plate.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/rice-curry.jpg" alt="ライス＆カレー"><div class="num">02</div><h3 class="mincho"><span class="jp">ライス＆カレー</span><span class="en">Rice &amp; Curry</span></h3><p class="jp">カレーとダール、パパダム。スープを添えて。</p><p class="en">Curry, dhal and papadum, with soup.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/kottu.jpg" alt="コットゥ・ロティ"><div class="num">03</div><h3 class="mincho"><span class="jp">コットゥ・ロティ</span><span class="en">Kottu Roti</span></h3><p class="jp">刻んだロティを肉と野菜と鉄板で炒めて。</p><p class="en">Chopped roti stir-fried with meat and vegetables.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/roti-chicken.jpg" alt="ロティ＆カレー"><div class="num">04</div><h3 class="mincho"><span class="jp">ロティ＆カレー</span><span class="en">Roti &amp; Curry</span></h3><p class="jp">焼きたてのロティに、カレーとダール。</p><p class="en">Fresh roti with curry and dhal.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/mango-lassi.jpg" alt="マンゴーラッシー"><div class="num">05</div><h3 class="mincho"><span class="jp">マンゴーラッシー</span><span class="en">Mango Lassi</span></h3><p class="jp">冷たく、なめらかなマンゴーの一杯。</p><p class="en">Cold, smooth mango and yogurt.</p><div class="pr">¥[価格]</div></article>
+<article class="course"><img class="ph" src="../img/chai.jpg" alt="チャイ"><div class="num">06</div><h3 class="mincho"><span class="jp">チャイ</span><span class="en">Chai</span></h3><p class="jp">食後に、スパイス香るミルクティーを。</p><p class="en">Spiced milk tea to finish.</p><div class="pr">¥[価格]</div></article>
 </div>
-<div class="wrap"><p class="note" style="text-align:center"><span class="jp">※ メニュー・価格はデザイン用のサンプルです。</span><span class="en">* Menu and prices are design samples.</span></p></div>
+<div class="wrap"><p class="note" style="text-align:center"><span class="jp">※ 価格はオーナーに確認中です。</span><span class="en">* Prices to be confirmed with the owner.</span></p></div>
 </section>
 
 <section class="trip" id="trip">
